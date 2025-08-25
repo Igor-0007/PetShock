@@ -1,0 +1,239 @@
+/* Importação da fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+ 
+/* Reset básico para remover margens e paddings padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #f7f9fc;
+    color: #444;
+}
+.container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+}
+
+/*Menu de navegaçao*/
+
+.main-header{
+    background-color: yellow;
+    padding: 1rem 0;
+    position: sticky;/*Usado para "colar" um cabecalho ou menu no topo da pagina enquanto o usuario rola o conteudo*/
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px black;
+
+}
+.main-nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.logo{
+    font-size: 1.5rem ;
+    font-weight: 600;
+    color: blue;
+}
+.main-nav ul{
+    list-style: none;
+    display: flex;
+
+}
+.main-nav ul li{
+    margin-left: 25px;
+
+}
+.main-nav ul li a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 400;
+    transition: color 0.3s ease;
+
+}
+
+.main-nav il li a:hover{
+    color: blue;
+}
+
+.hero-section{
+    background-size: cover;
+    background-position: center;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 150px 0;
+    position: relative;
+
+}
+.hero-section::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+}
+.hero-section .container{
+    position: relative;
+    z-index: 1;
+}
+.hero-section h2{
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px black;
+
+}
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.cta-button{
+    text-decoration: none;
+    color: #fff;
+    background-color: blue;
+    padding: 15px 30px;
+    border-radius: 15px;
+    display: inline-block;
+    transition: background-color 0.3 ease, transform 0.3s ease;
+
+}
+.cta-button:hover{
+    background-color: yellow;
+    transform: translate(-3px);
+}
+.content-section{
+    padding: 80px 0;
+    text-align: center;
+}
+.content-section:nth-child(even){
+    background-color: #fff;
+
+}
+.content-section h2 {
+    font-size: 2.5rem;
+    color: blue;
+    margin-bottom: 30px;
+    font-weight: 600;
+
+}
+.service-grid,
+.products-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card,
+.products-card{
+    background-color: #666;
+    padding: 30px;
+    border-radius: 12px ;
+    box-shadow: 0 5px 15px black;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+.service-card:hover,
+.products-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px black;
+}
+.service-card h3,
+.products-card h3{
+    color: #444;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+
+}
+.products-card img {
+    width: 80%;
+    border-radius: 8px;
+    border-bottom: 15px;
+
+}
+.main-footer{
+    text-align: center;
+    padding: 20px  0;
+    background-color: #444;
+    color: rgb(30, 236, 11);
+    font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column; /* Empilha logo e menu */
+        text-align: center;
+    }
+ 
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap; /* Permite que os itens do menu quebrem a linha */
+        justify-content: center;
+    }
+ 
+    .main-nav ul li {
+        margin: 0 10px 10px; /* Adiciona espaçamento entre os links */
+    }
+ 
+    .hero-section h2 {
+        font-size: 2.5rem; /* Diminui o tamanho da fonte do título principal */
+    }
+ 
+    .hero-section p {
+        font-size: 1rem;
+    }
+ 
+    .content-section h2 {
+        font-size: 2rem; /* Diminui o título das seções de conteúdo */
+    }
+ 
+    .services-grid,
+    .products-grid {
+        grid-template-columns: 1fr; /* Muda para uma coluna única */
+    }
+ 
+    .service-card,
+    .product-card {
+        padding: 20px; /* Reduz o padding dos cards */
+    }
+}
+
+
+@media (max-width: 480px){
+    .main-header{
+        padding: 0.5rem;
+    }
+
+    .logo{
+        font-size: 1.2rem;
+
+    }
+    .main-nav ul li{
+        margin: 5px 0 ;
+    }
+    .hero-section{
+        padding: 100px 0;
+    }
+    .hero-section h2{
+        font-size: 2rem;
+
+    }
+    .cta-button{
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+}
